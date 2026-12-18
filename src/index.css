@@ -683,10 +683,20 @@ textarea {
 
 @media (max-width: 480px) {
   .container {
-    padding: 0 0.85rem;
+    padding: 0 0.75rem;
   }
-  .header-actions .lang-switcher {
+  .header-inner {
+    gap: 0.4rem;
+  }
+  .brand-logo span:not(.brand-badge) {
     display: none;
+  }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .lang-btn {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.42rem;
   }
   .card {
     border-radius: 10px;

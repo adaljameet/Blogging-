@@ -182,22 +182,6 @@ export default function Layout() {
                 {t.searchBtn}
               </button>
             </form>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.35rem 0' }}>
-              <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-muted)' }}>Language:</span>
-              <div className="lang-switcher" role="group" aria-label="Mobile language switcher">
-                {LANG_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.code}
-                    type="button"
-                    title={opt.title}
-                    onClick={() => setLanguage(opt.code)}
-                    className={`lang-btn ${language === opt.code ? 'active' : ''}`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
             {mainCategories.map((cat) => (
               <Link
                 key={cat.id}
