@@ -34,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -43,6 +44,7 @@ body {
   color: var(--text);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
@@ -528,6 +530,15 @@ textarea {
   margin: 1.5rem 0;
   font-family: var(--font-sans);
   font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.article-body pre,
+.article-body code {
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .article-body th,
@@ -623,10 +634,26 @@ textarea {
   cursor: pointer;
 }
 
+@media (max-width: 1080px) {
+  .nav-links,
+  .search-pill {
+    display: none;
+  }
+  .mobile-toggle {
+    display: inline-flex;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .newsroom-hero,
   .article-layout {
     grid-template-columns: 1fr;
+  }
+  .article-layout aside {
+    position: static !important;
   }
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -637,18 +664,42 @@ textarea {
 }
 
 @media (max-width: 720px) {
-  .nav-links,
-  .search-pill,
   .top-ticker {
     display: none;
-  }
-  .mobile-toggle {
-    display: inline-flex;
   }
   .grid-3,
   .grid-2,
   .grid-4,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+  .header-inner {
+    height: 60px;
+  }
+  .brand-logo {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.85rem;
+  }
+  .header-actions .lang-switcher {
+    display: none;
+  }
+  .card {
+    border-radius: 10px;
+  }
+  .article-body {
+    font-size: 1.02rem;
+    line-height: 1.72;
+  }
+  .ad-slot-header,
+  .ad-slot-footer {
+    min-height: 70px;
+  }
+  .ad-slot-incontent {
+    min-height: 200px;
   }
 }
